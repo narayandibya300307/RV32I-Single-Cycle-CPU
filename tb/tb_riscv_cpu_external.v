@@ -54,10 +54,17 @@ module tb_riscv_cpu_external;
         if (dut.rf.registers[4] !== 32'd10)
             $fatal(1, "FAIL: x4 = %h", dut.rf.registers[4]);
         $display("PASS: x4 = %0d", dut.rf.registers[4]);
+        if (dut.rf.registers[5] !== 32'h12345000)
+            $fatal(1, "FAIL: LUI x5 = %h", dut.rf.registers[5]);
+        $display("PASS: LUI x5 = %h", dut.rf.registers[5]);
 
-        if (pc !== 32'h00000010)
+        if (dut.rf.registers[6] !== 32'h00001014)
+            $fatal(1, "FAIL: AUIPC x6 = %h", dut.rf.registers[6]);
+        $display("PASS: AUIPC x6 = %h", dut.rf.registers[6]);
+
+        if (pc !== 32'h00000018)
             $fatal(1, "FAIL: PC = %h", pc);
-        $display("PASS: PC remains at loop address 0x10");
+        $display("PASS: PC remains at loop address 0x18");
 
         if (illegal_instruction !== 1'b0)
             $fatal(1, "FAIL: Unexpected illegal instruction");

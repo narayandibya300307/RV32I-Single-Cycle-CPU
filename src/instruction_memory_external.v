@@ -6,7 +6,7 @@ module instruction_memory_external (
     reg [31:0] memory [0:255];
 
     initial begin
-      $readmemh("programs/first_program.hex", memory, 0, 4);
+      $readmemh("programs/first_program.hex", memory);
     end
 
     always @(*) begin

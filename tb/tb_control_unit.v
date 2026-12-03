@@ -69,6 +69,10 @@ module tb_control_unit;
         opcode = 0;
         funct3 = 0;
         funct7 = 0;
+
+        check_instruction(7'b0110111, 3'b000, 7'b0000000, 0, "LUI");
+        check_instruction(7'b0010111, 3'b000, 7'b0000000, 0, "AUIPC");
+
         // Supported instructions
         check_instruction(7'b0110011, 3'b000, 7'b0000000, 0, "R-type ADD");
         check_instruction(7'b0010011, 3'b000, 7'b0000000, 0, "ADDI");

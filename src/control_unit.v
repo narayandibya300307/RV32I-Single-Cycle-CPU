@@ -95,6 +95,14 @@ module control_unit (
                 alu_src = 1;
             end
 
+            // U-type instructions: LUI and AUIPC
+            7'b0110111,  // LUI
+            7'b0010111:  // AUIPC
+            begin
+                encoding_valid = 1;
+                reg_write = 1;
+                alu_src = 1;
+            end
             // JAL
             7'b1101111: begin
                 encoding_valid = 1;

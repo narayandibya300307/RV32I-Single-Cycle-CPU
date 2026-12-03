@@ -19,6 +19,9 @@ wire [31:0] jalr_target;
 wire [31:0] memory_read_data;
     wire [31:0] write_back_data;
     wire [31:0] alu_operand_b;
+wire [31:0] alu_operand_a;
+wire is_lui;
+wire is_auipc;
     wire zero;
 
     // Control signals
@@ -43,7 +46,9 @@ wire [31:0] memory_read_data;
     assign rd  = instruction[11:7];
     assign jal = (instruction[6:0] == 7'b1101111);
     assign jalr = (instruction[6:0] == 7'b1100111);    
-    assign branch_taken = branch & (
+assign is_lui   = (instruction[6:0] == 7'b0110111);
+assign is_auipc = (instruction[6:0] == 7'b0010111);    
+assign branch_taken = branch & (
     (instruction[14:12] == 3'b000 && zero) ||
     (instruction[14:12] == 3'b001 && !zero) ||
     (instruction[14:12] == 3'b100 && !zero) ||
@@ -116,7 +121,8 @@ assign next_pc = illegal_instruction ? pc :
 
     // ALU operand selection
     assign alu_operand_b = alu_src ? immediate : operand2;
-    
+    assign alu_operand_a = is_lui ? 32'd0 :
+                       is_auipc ? pc : operand1;
 assign write_back_data = (jal || jalr) ? (pc + 32'd4) :
                          mem_to_reg ? memory_read_data : alu_result;
     // Data Memory
@@ -131,7 +137,7 @@ assign write_back_data = (jal || jalr) ? (pc + 32'd4) :
     );
     // ALU
     alu alu_unit (
-        .operand_a(operand1),
+        .operand_a(alu_operand_a),
         .operand_b(alu_operand_b),
         .alu_control(alu_control_signal),
         .result(alu_result),
