@@ -130,7 +130,9 @@ assign write_back_data = (jal || jalr) ? (pc + 32'd4) :
         .clk(clk),
         .rst(rst),
         .mem_read(mem_read && !illegal_instruction),
+
         .mem_write(mem_write && !illegal_instruction),
+        .funct3(instruction[14:12]),
         .address(alu_result),
         .write_data(operand2),
         .read_data(memory_read_data)

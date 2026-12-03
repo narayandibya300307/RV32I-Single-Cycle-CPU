@@ -77,9 +77,18 @@ module control_unit (
                 alu_op = 2'b10;
             end
 
-            // Load word
+            // Load instructions
             7'b0000011: begin
-                encoding_valid = (funct3 == 3'b010);
+                case (funct3)
+                    3'b000,  // LB
+                    3'b001,  // LH
+                    3'b010,  // LW
+                    3'b100,  // LBU
+                    3'b101:  // LHU
+                        encoding_valid = 1;
+
+                    default: encoding_valid = 0;
+                endcase
 
                 reg_write = 1;
                 mem_read = 1;
@@ -87,14 +96,20 @@ module control_unit (
                 mem_to_reg = 1;
             end
 
-            // Store word
+            // Store instructions
             7'b0100011: begin
-                encoding_valid = (funct3 == 3'b010);
+                case (funct3)
+                    3'b000,  // SB
+                    3'b001,  // SH
+                    3'b010:  // SW
+                        encoding_valid = 1;
+
+                    default: encoding_valid = 0;
+                endcase
 
                 mem_write = 1;
                 alu_src = 1;
             end
-
             // U-type instructions: LUI and AUIPC
             7'b0110111,  // LUI
             7'b0010111:  // AUIPC

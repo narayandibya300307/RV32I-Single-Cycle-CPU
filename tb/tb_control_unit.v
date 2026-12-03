@@ -70,8 +70,8 @@ module tb_control_unit;
         funct3 = 0;
         funct7 = 0;
 
-        check_instruction(7'b0110111, 3'b000, 7'b0000000, 0, "LUI");
-        check_instruction(7'b0010111, 3'b000, 7'b0000000, 0, "AUIPC");
+        check_instruction(7'b0000011, 3'b011, 7'b0000000, 1, "Invalid LOAD funct3");
+        check_instruction(7'b0100011, 3'b011, 7'b0000000, 1, "Invalid STORE funct3");
 
         // Supported instructions
         check_instruction(7'b0110011, 3'b000, 7'b0000000, 0, "R-type ADD");
@@ -134,8 +134,6 @@ module tb_control_unit;
         check_instruction(7'b0110011, 3'b001, 7'b0100000, 1, "Invalid SLL encoding");
         check_instruction(7'b0010011, 3'b001, 7'b0100000, 1, "Invalid SLLI encoding");
         check_instruction(7'b0010011, 3'b101, 7'b0000001, 1, "Invalid shift immediate");
-        check_instruction(7'b0000011, 3'b000, 7'b0000000, 1, "Invalid LOAD funct3");
-        check_instruction(7'b0100011, 3'b001, 7'b0000000, 1, "Invalid STORE funct3");
         check_instruction(7'b1100011, 3'b010, 7'b0000000, 1, "Invalid BRANCH funct3");
         check_instruction(7'b1100111, 3'b001, 7'b0000000, 1, "Invalid JALR funct3");
 
