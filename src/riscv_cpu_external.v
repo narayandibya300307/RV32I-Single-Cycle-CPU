@@ -146,7 +146,8 @@ assign write_back_data = (jal || jalr) ? (pc + 32'd4) :
 .mem_write(mem_write && !illegal_instruction &&
            !misaligned_access),
 .funct3(instruction[14:12]),
-        .write_data(operand2),
+.address(alu_result),
+.write_data(operand2),
         .read_data(memory_read_data)
     );
     // ALU

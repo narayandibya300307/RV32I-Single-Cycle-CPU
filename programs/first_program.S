@@ -13,6 +13,8 @@ _start:
 
     # AUIPC: add upper immediate to current PC
     auipc x6, 0x00001
-
+    # Store and load test
+    sw    x3, 0(x0)
+    lw    x7, 0(x0)
 done:
     jal   x0, done

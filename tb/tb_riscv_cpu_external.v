@@ -33,7 +33,7 @@ module tb_riscv_cpu_external;
         rst = 0;
 
         // Execute the program
-        repeat (10) @(posedge clk);
+        repeat (12) @(posedge clk);
         #1;
 
         $display("--------------------------------");
@@ -62,9 +62,13 @@ module tb_riscv_cpu_external;
             $fatal(1, "FAIL: AUIPC x6 = %h", dut.rf.registers[6]);
         $display("PASS: AUIPC x6 = %h", dut.rf.registers[6]);
 
-        if (pc !== 32'h00000018)
+        if (dut.rf.registers[7] !== 32'd30)
+            $fatal(1, "FAIL: LW x7 = %h", dut.rf.registers[7]);
+        $display("PASS: LW x7 = %0d", dut.rf.registers[7]);
+
+        if (pc !== 32'h00000020)
             $fatal(1, "FAIL: PC = %h", pc);
-        $display("PASS: PC remains at loop address 0x18");
+        $display("PASS: PC remains at loop address 0x20");
 
         if (illegal_instruction !== 1'b0)
             $fatal(1, "FAIL: Unexpected illegal instruction");
