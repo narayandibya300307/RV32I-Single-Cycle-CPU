@@ -27,7 +27,8 @@ wire is_auipc;
     // Control signals
     wire reg_write;
     wire mem_read;
-    wire mem_write;
+wire mem_write;
+wire misaligned_access;
     wire branch;
     wire alu_src;
     wire mem_to_reg;
@@ -58,12 +59,24 @@ assign branch_taken = branch & (
 );
 
 assign branch_target = pc + immediate;
+assign misaligned_access =
+    (mem_read || mem_write) &&
+    (
+        (
+            (instruction[14:12] == 3'b001 ||
+             instruction[14:12] == 3'b101) &&
+            alu_result[0]
+        ) ||
+        (
+            instruction[14:12] == 3'b010 &&
+            (|alu_result[1:0])
+        )
+    );
 assign jalr_target = (operand1 + immediate) & 32'hFFFFFFFE;
-assign next_pc = illegal_instruction ? pc :
+assign next_pc = (illegal_instruction || misaligned_access) ? pc :
                  jalr ? jalr_target :
                  (jal || branch_taken) ? branch_target :
-                 (pc + 32'd4);
-    // Program Counter
+                 (pc + 32'd4);    // Program Counter
     program_counter pc_unit (
         .clk(clk),
         .rst(rst),
@@ -101,8 +114,8 @@ instruction_memory_external imem (
         .rd2(operand2),
         .rd(rd),
         .write_data(write_back_data),
-.reg_write(reg_write && !illegal_instruction)
-    );   
+.reg_write(reg_write && !illegal_instruction &&
+           !misaligned_access));   
     // Immediate Generator
     immediate_generator imm_gen (
         .instruction(instruction),
@@ -128,9 +141,10 @@ assign write_back_data = (jal || jalr) ? (pc + 32'd4) :
     data_memory dmem (
         .clk(clk),
         .rst(rst),
-        .mem_read(mem_read && !illegal_instruction),
-        .mem_write(mem_write && !illegal_instruction),
-        .address(alu_result),
+.mem_read(mem_read && !illegal_instruction &&
+          !misaligned_access),
+.mem_write(mem_write && !illegal_instruction &&
+           !misaligned_access),
 .funct3(instruction[14:12]),
         .write_data(operand2),
         .read_data(memory_read_data)
