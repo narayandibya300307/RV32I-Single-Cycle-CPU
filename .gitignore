@@ -1,1 +1,15 @@
+# Simulation build outputs
 build/
+
+# Compiled RISC-V program files
+*.o
+*.bin
+
+# Waveform files
+*.vcd
+
+# Editor temporary files
+*~
+*.swp
+# Local development backups
+backups/
