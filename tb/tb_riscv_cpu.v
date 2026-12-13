@@ -49,6 +49,8 @@ module tb_riscv_cpu;
         clk = 0;
         rst = 1;
         errors = 0;
+            $dumpfile("build/sim/cpu_waveform.vcd");
+    $dumpvars(0, tb_riscv_cpu);
 
         // Hold reset, then release on falling edge
         repeat (2) @(negedge clk);

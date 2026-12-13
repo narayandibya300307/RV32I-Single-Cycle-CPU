@@ -1,0 +1,138 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Sun Dec 13 12:59:26 2026
+[*]
+[dumpfile] "/home/dibya/ASIC_Projects/riscv_cpu/build/sim/cpu_waveform.vcd"
+[dumpfile_mtime] "Sun Dec 13 12:51:19 2026"
+[dumpfile_size] 20434
+[savefile] "/home/dibya/ASIC_Projects/riscv_cpu/build/sim/cpu_waveform.gtkw"
+[timestart] 0
+[size] 1920 1081
+[pos] -27 -24
+*-15.810434 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_riscv_cpu.
+[treeopen] tb_riscv_cpu.uut.
+[sst_width] 297
+[signals_width] 182
+[sst_expanded] 1
+[sst_vpaned_height] 325
+@c00022
+tb_riscv_cpu.alu_result[31:0]
+@28
+(0)tb_riscv_cpu.alu_result[31:0]
+(1)tb_riscv_cpu.alu_result[31:0]
+(2)tb_riscv_cpu.alu_result[31:0]
+(3)tb_riscv_cpu.alu_result[31:0]
+(4)tb_riscv_cpu.alu_result[31:0]
+(5)tb_riscv_cpu.alu_result[31:0]
+(6)tb_riscv_cpu.alu_result[31:0]
+(7)tb_riscv_cpu.alu_result[31:0]
+(8)tb_riscv_cpu.alu_result[31:0]
+(9)tb_riscv_cpu.alu_result[31:0]
+(10)tb_riscv_cpu.alu_result[31:0]
+(11)tb_riscv_cpu.alu_result[31:0]
+(12)tb_riscv_cpu.alu_result[31:0]
+(13)tb_riscv_cpu.alu_result[31:0]
+(14)tb_riscv_cpu.alu_result[31:0]
+(15)tb_riscv_cpu.alu_result[31:0]
+(16)tb_riscv_cpu.alu_result[31:0]
+(17)tb_riscv_cpu.alu_result[31:0]
+(18)tb_riscv_cpu.alu_result[31:0]
+(19)tb_riscv_cpu.alu_result[31:0]
+(20)tb_riscv_cpu.alu_result[31:0]
+(21)tb_riscv_cpu.alu_result[31:0]
+(22)tb_riscv_cpu.alu_result[31:0]
+(23)tb_riscv_cpu.alu_result[31:0]
+(24)tb_riscv_cpu.alu_result[31:0]
+(25)tb_riscv_cpu.alu_result[31:0]
+(26)tb_riscv_cpu.alu_result[31:0]
+(27)tb_riscv_cpu.alu_result[31:0]
+(28)tb_riscv_cpu.alu_result[31:0]
+(29)tb_riscv_cpu.alu_result[31:0]
+(30)tb_riscv_cpu.alu_result[31:0]
+(31)tb_riscv_cpu.alu_result[31:0]
+@1401200
+-group_end
+@28
+tb_riscv_cpu.clk
+@420
+tb_riscv_cpu.errors
+@28
+tb_riscv_cpu.illegal_instruction
+@22
+tb_riscv_cpu.instruction[31:0]
+tb_riscv_cpu.operand1[31:0]
+tb_riscv_cpu.operand2[31:0]
+@c00022
+tb_riscv_cpu.pc[31:0]
+@28
+(0)tb_riscv_cpu.pc[31:0]
+(1)tb_riscv_cpu.pc[31:0]
+(2)tb_riscv_cpu.pc[31:0]
+(3)tb_riscv_cpu.pc[31:0]
+(4)tb_riscv_cpu.pc[31:0]
+(5)tb_riscv_cpu.pc[31:0]
+(6)tb_riscv_cpu.pc[31:0]
+(7)tb_riscv_cpu.pc[31:0]
+(8)tb_riscv_cpu.pc[31:0]
+(9)tb_riscv_cpu.pc[31:0]
+(10)tb_riscv_cpu.pc[31:0]
+(11)tb_riscv_cpu.pc[31:0]
+(12)tb_riscv_cpu.pc[31:0]
+(13)tb_riscv_cpu.pc[31:0]
+(14)tb_riscv_cpu.pc[31:0]
+(15)tb_riscv_cpu.pc[31:0]
+(16)tb_riscv_cpu.pc[31:0]
+(17)tb_riscv_cpu.pc[31:0]
+(18)tb_riscv_cpu.pc[31:0]
+(19)tb_riscv_cpu.pc[31:0]
+(20)tb_riscv_cpu.pc[31:0]
+(21)tb_riscv_cpu.pc[31:0]
+(22)tb_riscv_cpu.pc[31:0]
+(23)tb_riscv_cpu.pc[31:0]
+(24)tb_riscv_cpu.pc[31:0]
+(25)tb_riscv_cpu.pc[31:0]
+(26)tb_riscv_cpu.pc[31:0]
+(27)tb_riscv_cpu.pc[31:0]
+(28)tb_riscv_cpu.pc[31:0]
+(29)tb_riscv_cpu.pc[31:0]
+(30)tb_riscv_cpu.pc[31:0]
+(31)tb_riscv_cpu.pc[31:0]
+@1401200
+-group_end
+@28
+tb_riscv_cpu.uut.rf.clk
+@420
+tb_riscv_cpu.uut.rf.i
+@22
+tb_riscv_cpu.uut.rf.rd1[31:0]
+tb_riscv_cpu.uut.rf.rd2[31:0]
+tb_riscv_cpu.uut.rf.rd[4:0]
+@28
+tb_riscv_cpu.uut.rf.reg_write
+@22
+tb_riscv_cpu.uut.rf.rs1[4:0]
+tb_riscv_cpu.uut.rf.rs2[4:0]
+@28
+tb_riscv_cpu.uut.rf.rst
+@22
+tb_riscv_cpu.uut.rf.write_data[31:0]
+tb_riscv_cpu.uut.dmem.address[31:0]
+@28
+tb_riscv_cpu.uut.dmem.clk
+tb_riscv_cpu.uut.dmem.funct3[2:0]
+@420
+tb_riscv_cpu.uut.dmem.i
+@28
+tb_riscv_cpu.uut.dmem.mem_read
+tb_riscv_cpu.uut.dmem.mem_write
+@22
+tb_riscv_cpu.uut.dmem.read_data[31:0]
+@28
+tb_riscv_cpu.uut.dmem.rst
+@23
+tb_riscv_cpu.uut.dmem.write_data[31:0]
+@28
+tb_riscv_cpu.rst
+[pattern_trace] 1
+[pattern_trace] 0

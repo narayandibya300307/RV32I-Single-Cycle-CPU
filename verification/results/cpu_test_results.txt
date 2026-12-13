@@ -1,0 +1,44 @@
+mkdir -p build/sim
+iverilog -o build/sim/cpu_tb src/*.v tb/tb_riscv_cpu.v
+vvp build/sim/cpu_tb
+WARNING: src/instruction_memory_external.v:9: $readmemh(programs/first_program.hex): Not enough words in the file for the requested range [0:255].
+VCD info: dumpfile build/sim/cpu_waveform.vcd opened for output.
+PASS: x1 = 0000000a
+PASS: x2 = 00000006
+PASS: x3 = 00000010
+PASS: x4 = 00000004
+PASS: x5 = 00000002
+PASS: x6 = 0000000e
+PASS: x7 = 0000000c
+PASS: x8 = 00000001
+PASS: x9 = 00000000
+PASS: x10 = ffffffff
+PASS: x11 = 00000001
+PASS: x12 = 00000000
+PASS: x13 = 00000001
+PASS: x15 = 00000002
+PASS: x16 = 00000005
+PASS: x17 = ffffffff
+PASS: x18 = 00000010
+PASS: x19 = 00000005
+PASS: x20 = ffffffff
+PASS: x21 = 00000010
+PASS: x22 = 00000000
+PASS: x23 = 0000002a
+PASS: x24 = 00000094
+PASS: x25 = 00000000
+PASS: x26 = 00000094
+PASS: x27 = 000000ad
+PASS: x28 = 000000a4
+PASS: x29 = 00000000
+PASS: x30 = 000000a4
+PASS: x31 = 0000002a
+PASS: Memory[0] = 00000010
+PASS: PC = 000000b4
+PASS: Illegal instruction detected
+PASS: Register protection
+PASS: Memory protection
+PASS: PC held at illegal instruction address
+--------------------------------
+ALL TESTS PASSED!
+tb/tb_riscv_cpu.v:159: $finish called at 406000 (1ps)
